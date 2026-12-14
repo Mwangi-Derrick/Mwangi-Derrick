@@ -287,7 +287,7 @@ Status: Launched, operated, and intentionally sunsetted to focus engineering tim
 - 🚀 **Scaling Resplix**: Building customer onboarding flows and multi-cloud storage connectors
 - 🦀 **Low-Level Systems & Networking**: Rust async/SIMD, kernel-space packet filtering (eBPF/XDP), io_uring.
 - 📚 **Distributed Consensus & coordination**: going deep on Raft and Paxos, mapping them onto the durable orchestration in Resplix.
-- 🧱 **Distributed storage internals**: LSM-trees, B-trees, Merkle-integrity proofs, sharding and understand the tradeoffs (write-amp vs. read-amp).
+- 🧱 **Distributed storage internals**: LSM-trees, B-trees, Merkle-integrity proofs, sharding, Write ahead log and understand the tradeoffs (write-amp vs. read-amp).
 - 📚 **Building in Public**: Documenting system engineering patterns and architectural decisions
 
 ---
