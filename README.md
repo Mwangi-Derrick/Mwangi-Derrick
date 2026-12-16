@@ -106,33 +106,45 @@ Resplix reimagines data reliability by putting customers in control of their inf
 #### 🛠️ Technical Architecture
 
 ```
-┌──────────────────────────────────────────────────┐
-│      Web Console (Tanstack Start + shadcn/ui)    │
-└────────────────────┬─────────────────────────────┘
-                     |
-        ┌────────────┼────────────┐
-        │            │            │
-┌───────▼──────┐ ┌──▼─────┐ ┌───▼────────┐
-│ Orchestration│ │Identity│ │  Storage   │
-│Service (Go)│ │& Auth  │ │ Connector    │
-└───────┬──────┘ └────────┘ └────────────┘
-        │
-┌───────▼──────────────────────────────────────────┐
-│   Workflow Orchestration (Temporal)              │  
-└───────┬──────────────────────────────────────────┘
-        │ (gRPC)
-┌───────▼──────────────────────────────────────────┐
-│  Backup Agents (Rust) in Customer VPCs           │
-│  • BLAKE3 Hashing • Zstd Compression             |
-│  • Content Defined Chunking (FastCDC)            |
-|  • Probabilistic indexing (Bloom and Xor filters) |
-│  • AES-256-GCM Encryption • Atomic Resumability  │
-└───────┬──────────────────────────────────────────┘
-        │
-┌───────▼──────────────────────────────────────────┐
-│   Customer's Cloud (S3/GCS/Azure/MinIO)          │
-│   (Encrypted chunks stored in customer bucket)   │
-└──────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────┐
+│         Web Console (Tanstack Start + shadcn/ui)             │
+│                  [top: dashboard]                            │
+└──────────────────────────┬───────────────────────────────────┘
+                           │ HTTPS / JSON
+┌──────────────────────────▼───────────────────────────────────┐
+│                    CONTROL PLANE (Go)                        │
+│                                                              │
+│  ┌──────────────┐  ┌──────────────┐  ┌───────────────────┐   │
+│  │Orchestration │  │  Identity    │  │     Storage       │   │
+│  │   Service    │  │   & Auth     │  │   Connectors      │   │
+│  │              │  │              │  │  (creds/policy)   │   │
+│  └──────────────┘  └──────────────┘  └───────────────────┘   │
+│                                                              │
+│  ┌──────────────┐  ┌──────────────┐  ┌───────────────────┐   │
+│  │   Manifest   │  │  Temporal    │  │   gRPC Gateway    │   │
+│  │  Management  │  │ (workflows)  │  │ (mTLS / streaming)│   │
+│  └──────────────┘  └──────────────┘  └───────────────────┘   │
+│                                                              │
+└──────────────────────────┬───────────────────────────────────┘
+                           │
+                           │ gRPC (mTLS, streaming)
+                           │ StorageBroker · Workflow · Manifest
+                           │
+┌──────────────────────────▼───────────────────────────────────┐
+│                    DATA PLANE (Rust)                         │
+│              Backup Agents in Customer VPCs                  │
+│  • FastCDC (Content Defined Chunking)                        │
+│  • BLAKE3 Hashing                                            │
+│  • Zstd Compression                                          │
+│  • AES-256-GCM Encryption                                    │
+│  • Bloom + Xor Filters (probabilistic indexing)              │
+│  • Atomic Resumability                                       │
+└──────────────────────────┬───────────────────────────────────┘
+                           │ S3/GCS/Azure/MinIO APIs
+┌──────────────────────────▼───────────────────────────────────┐
+│            Customer Cloud Storage                            │
+│  Encrypted chunks stored in customer-owned bucket            │
+└──────────────────────────────────────────────────────────────┘
 ```
 
 #### 💡 Key Features
