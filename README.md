@@ -321,7 +321,7 @@ Let's build: [Email](mailto:mwangiderrick334@gmail.com) | [LinkedIn](https://lin
 
 - 📧 Email: [mwangiderrick334@gmail.com](mailto:mwangiderrick334@gmail.com)
 - 💼 LinkedIn: [Derrick Mwangi](https://www.linkedin.com/in/derrick-mwangi-bab062276/)
-- 🌐 Projects: [resplix.com](https://resplix.com) • [summafy.io](https://summafy.io)
+- 🚀 Company: [resplix.com](https://resplix.com)
 
 ---
 
