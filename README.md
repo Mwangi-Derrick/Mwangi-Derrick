@@ -108,7 +108,7 @@ Resplix reimagines data reliability by putting customers in control of their inf
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │         Web Console (Tanstack Start + shadcn/ui)             │
-│                  [top: dashboard]                            │
+│                                          │
 └──────────────────────────┬───────────────────────────────────┘
                            │ HTTPS / JSON
 ┌──────────────────────────▼───────────────────────────────────┐
